@@ -1,0 +1,31 @@
+{
+ "updated": "2026-12-13",
+ "source": "MTGGoldfish Standard metagame (paper + MTGO) top 5 by META% on 2026-12-13: 4c Control 9.8%, Azorius Momo 8.7%, Jund Sacrifice 6.6%, Mono-Green Landfall 6.1%, Azorius Control 6.0%. Lists are MTGGoldfish average-copy breakdowns of Magic World Championship 32 decks (2026-11-13), rounded to 60; Azorius Control's counts are the 2026-10 exact list (Goldfish gave no counts).",
+ "decks": [
+  {
+   "key": "fourc",
+   "name": "Four-Color Control",
+   "main": "4 Stock Up\n2 Day of Judgment\n2 Together as One\n2 Fire Magic\n2 Flashback\n1 Spell Snare\n2 Consult the Star Charts\n3 No More Lies\n2 Sear\n2 Twinned Vision\n4 Inevitable Defeat\n4 Jeskai Revelation\n4 Tablet of Discovery\n1 Cori Mountain Monastery\n2 Gloomlake Verge\n1 Godless Shrine\n4 Great Hall of the Biblioplex\n2 Hallowed Fountain\n1 Island\n1 Mistrise Village\n1 Plains\n2 Sacred Foundry\n2 Shattered Sanctum\n4 Steam Vents\n1 Stormcarved Coast\n1 Sunbillow Verge\n3 Sundown Pass"
+  },
+  {
+   "key": "momo",
+   "name": "Azorius Momo",
+   "main": "1 Guiding Hydra\n4 Momo, Friendly Flier\n1 Nurturing Pixie\n2 The Wondrous Wasp\n4 Sage of the Skies\n4 Steamcore Scholar\n4 Quantum Riddler\n4 Starfield Shepherd\n4 Daydream\n4 Practiced Offense\n1 Erode\n1 Get Lost\n4 Springleaf Drum\n2 Seam Rip\n4 Floodfarm Verge\n3 Gleaming Bastion\n4 Hallowed Fountain\n1 Island\n2 Multiversal Passage\n6 Plains"
+  },
+  {
+   "key": "jund",
+   "name": "Jund Sacrifice",
+   "main": "4 Gene Pollinator\n4 Greedy Freebooter\n4 Biotech Specialist\n4 The Sackville-Bagginses\n3 Umbral Collar Zealot\n2 Magda, the Hoardmaster\n1 Smaug the Magnificent\n1 Wolverine, Fierce Fighter\n4 Lively Dirge\n4 Torch the Tower\n4 Obsessive Pursuit\n2 Witherbloom Charm\n1 Deadly Precision\n1 The Ooze\n4 Blooming Marsh\n3 Overgrown Tomb\n2 Stomping Ground\n1 Blood Crypt\n4 Starting Town\n3 Blazemire Verge\n1 Thornspire Verge\n1 Wastewood Verge\n1 Swamp\n1 Forest"
+  },
+  {
+   "key": "landfall",
+   "name": "Mono-Green Landfall",
+   "main": "4 Llanowar Elves\n4 Sazh's Chocobo\n4 Carnivorous Cultivator\n4 Mossborn Hydra\n4 Icetill Explorer\n3 Mightform Harmonizer\n3 Esper Origins\n4 Earthbender Ascension\n3 Sapling Nursery\n3 Ba Sing Se\n1 Demolition Field\n4 Elven Passage\n1 Escape Tunnel\n4 Fabled Passage\n14 Forest"
+  },
+  {
+   "key": "azcontrol",
+   "name": "Azorius Control",
+   "main": "4 Consult the Star Charts\n4 Countersculpt\n4 Deserted Beach\n4 Floodfarm Verge\n4 Get Lost\n4 Hallowed Fountain\n4 Jace's Machinations\n4 The Theorist, Jace Beleren\n3 Demolition Field\n3 Island\n3 No More Lies\n3 Seam Rip\n2 Erode\n2 Fatehold Charm\n2 Petrified Hamlet\n2 Pinnacle Starcage\n2 Plains\n2 Restless Anchorage\n2 Theorist's Sanctum\n1 Day of Judgment\n1 Three Steps Ahead"
+  }
+ ]
+}
