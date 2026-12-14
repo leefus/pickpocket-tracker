@@ -82,7 +82,7 @@ export default function ThreatPanel({ deck }) {
     r.count >= 8
       ? { tone: "good", text: "Enough cheap answers for the big threats." }
       : r.count >= 5
-        ? { tone: "warn", text: "Some answers. Fine against most decks, thin against Boros Dragons." }
+        ? { tone: "warn", text: "Some answers. Fine against most decks, thin against decks with big creatures." }
         : { tone: "bad", text: "Too few cheap answers. Decks with big fliers will race you. Aim for 8 or more in the main." };
   return (
     <section id="threats">
