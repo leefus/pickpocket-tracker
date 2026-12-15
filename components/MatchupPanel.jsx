@@ -101,7 +101,7 @@ export default function MatchupPanel({ deck, logged = {} }) {
       </p>
       <div className="claude-line">
         <button type="button" onClick={run} disabled={pending}>
-          {pending ? "Playing the games (about 15 seconds)…" : res ? "Run again" : "Simulate matchups"}
+          {pending ? "Playing the games (up to a minute)…" : res ? "Run again" : "Simulate matchups"}
         </button>
         {res?.coverage != null && <span className="sub small">The sim understands {pc(res.coverage)} of your deck&apos;s card text.</span>}
       </div>

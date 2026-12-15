@@ -115,7 +115,7 @@ export default function PlanPanel({ plan, deckName }) {
               {harm.map((h) => (
                 <tr key={h.name}>
                   <td><CardName name={h.name} /></td>
-                  <td>{h.costs.map((c) => fmtCost(c) + (c.optional ? " (optional)" : "")).join(" or ")}</td>
+                  <td>{[...new Set(h.costs.map((c) => fmtCost(c) + (c.optional ? " (optional)" : "")))].join(" or ")}</td>
                   {opponents.map(([n]) => {
                     const v = h.vs.find((x) => x.opp === n);
                     return (
