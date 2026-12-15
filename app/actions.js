@@ -10,7 +10,7 @@ import { BASIC_LANDS, checkDeck, parseList } from "@/lib/decklist.mjs";
 import { runSeedBuild, seedInfo } from "@/lib/seedbuild.mjs";
 import landData from "@/lib/data/standard-lands.json";
 import { buildDuelDeck, coverage, matchup, pairedWin, ENGINE } from "@/lib/sim.mjs";
-import { META_CARDS, META_DECKS } from "@/lib/metadecks.mjs";
+import { META_CARDS, META_DECKS, isMetaCopy } from "@/lib/metadecks.mjs";
 import { applySwaps } from "@/lib/roles.mjs";
 import { betweenness, knockOut, standIn } from "@/lib/verdict.mjs";
 import { candidateSwaps, confirm as confirmSwap, halvingRound } from "@/lib/search.mjs";
@@ -282,7 +282,7 @@ const META_KEYS = new Set(META_DECKS.map((m) => listKey(m.main)));
 const META_NAMES = new Set(META_DECKS.map((m) => m.name));
 /** Other tracker decks still in use, minus copies of the bundled meta decks (same name or same list). */
 function trackerOpponents(decks, deckId) {
-  return decks.filter((x) => x.id !== deckId && x.status !== "Retired" && x.main && !META_NAMES.has(x.name) && !META_KEYS.has(listKey(x.main))).slice(0, 6);
+  return decks.filter((x) => x.id !== deckId && x.status !== "Retired" && x.main && !META_NAMES.has(x.name) && !META_KEYS.has(listKey(x.main)) && !isMetaCopy(x)).slice(0, 6);
 }
 
 /** Opponents for a deck: the bundled meta decks plus the other tracker decks still in use. */
@@ -430,6 +430,7 @@ export async function cardVerdictSetup(deckId) {
 }
 
 /** Own value for up to 3 cards: each is knocked out (vanilla body, same mana value) and replayed on the same games. */
+const BASE_CACHE = new Map();
 export async function cardKnockouts(deckId, names, games = 200) {
   const d = await simDeck(deckId);
   if (d.error) return d;
@@ -440,7 +441,10 @@ export async function cardKnockouts(deckId, names, games = 200) {
   const cards = [...d.cards, ...STAND_INS];
   const opps = metaOpps(d.cards);
   const run = metaRun(cards, opps);
-  const base = run(d.deck.main, { games: G, seed0: 1 });
+  const bkey = `${d.deck.main}|${G}`;
+  const base = BASE_CACHE.get(bkey) ?? run(d.deck.main, { games: G, seed0: 1 }); // the same baseline for every card: reuse it on a warm server
+  BASE_CACHE.set(bkey, base);
+  if (BASE_CACHE.size > 20) BASE_CACHE.delete(BASE_CACHE.keys().next().value);
   const byName = new Map(d.cards.map((c) => [c.name.split(" // ")[0], c]));
   const stat = (dd) => {
     const mean = dd.reduce((t, x) => t + x, 0) / dd.length;

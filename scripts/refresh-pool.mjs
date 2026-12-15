@@ -35,4 +35,6 @@ fs.writeFileSync(new URL("../lib/data/standard-pool.json", import.meta.url), JSO
 // Nonbasic lands, for the seed builder's mana base
 const lands = await search("f:standard t:land -t:basic", (c) => ({ ...slim(c), produced_mana: c.produced_mana ?? [] }));
 fs.writeFileSync(new URL("../lib/data/standard-lands.json", import.meta.url), JSON.stringify({ updated, source: "Scryfall search f:standard t:land -t:basic", cards: lands }));
+// the synergy graph's land list (names only, so client bundles stay small)
+{ const prev = await import("../lib/standard-lands.mjs").then((m) => m.default).catch(() => []); const names = [...new Set([...prev, ...lands.map((c) => c.name), ...lands.map((c) => c.name.split(" // ")[0])])].sort(); fs.writeFileSync(new URL("../lib/standard-lands.mjs", import.meta.url), `// Every land in the Standard pool: written by scripts/refresh-pool.mjs from lib/data/standard-lands.json (plus older names kept). Keeps lands out of the synergy graph.\nexport default ${JSON.stringify(names)};\n`); }
 console.log(`${cards.length} cards, ${lands.length} lands, ${updated}`);
