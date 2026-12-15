@@ -5,6 +5,8 @@ import fs from "fs";
 const slim = (c) => {
   const o = { name: c.name, mana_cost: c.mana_cost ?? null, cmc: c.cmc, type_line: c.type_line ?? null, oracle_text: c.oracle_text ?? null, color_identity: c.color_identity ?? [], power: c.power ?? null, toughness: c.toughness ?? null };
   if (c.keywords?.length) o.keywords = c.keywords;
+  const loy = c.loyalty ?? c.card_faces?.[0]?.loyalty;
+  if (loy != null) o.loyalty = loy;
   if (c.card_faces) o.card_faces = c.card_faces.map((f) => ({ name: f.name, mana_cost: f.mana_cost, type_line: f.type_line, oracle_text: f.oracle_text, power: f.power, toughness: f.toughness }));
   return o;
 };
