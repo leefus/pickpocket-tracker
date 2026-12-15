@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node --test lib/*.test.mjs"
+    "test": "node --test lib/*.test.mjs lib/rules/*.test.mjs"
   },
   "dependencies": {
     "@notionhq/client": "^5.1.0",

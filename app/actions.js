@@ -9,7 +9,7 @@ import { autoEdges, isAutoEdges } from "@/lib/autoedges.mjs";
 import { BASIC_LANDS, checkDeck, parseList } from "@/lib/decklist.mjs";
 import { runSeedBuild, seedInfo } from "@/lib/seedbuild.mjs";
 import landData from "@/lib/data/standard-lands.json";
-import { buildDuelDeck, coverage, matchup, pairedWin } from "@/lib/duel.mjs";
+import { buildDuelDeck, coverage, matchup, pairedWin, ENGINE } from "@/lib/sim.mjs";
 import { META_CARDS, META_DECKS } from "@/lib/metadecks.mjs";
 import { applySwaps } from "@/lib/roles.mjs";
 import { betweenness, knockOut, standIn } from "@/lib/verdict.mjs";
@@ -308,11 +308,20 @@ export async function simulateMatchups(deckId) {
   if (s.error) return s;
   const me = buildDuelDeck(s.deck.main, s.cards);
   const games = 300;
-  const rows = s.opponents.map((o) => {
-    const r = matchup(me, o.deck, { games });
-    return { key: o.key, name: o.name, kind: o.kind, win: r.win, se: r.se, onPlay: r.onPlay, onDraw: r.onDraw, avgTurns: r.avgTurns, coverage: coverage(o.deck) };
+  // time budget: the page allows 60 s; if the projection runs past ~45 s, later opponents get fewer games (never under 60)
+  const t0 = Date.now(), budget = 45000;
+  let played = 0, minGames = games;
+  const rows = s.opponents.map((o, i) => {
+    let g = games;
+    if (played) {
+      const perGame = (Date.now() - t0) / played, left = budget - (Date.now() - t0), remaining = s.opponents.length - i;
+      if (perGame * games * remaining > left) g = Math.max(60, Math.floor(left / (perGame * remaining)));
+    }
+    const r = matchup(me, o.deck, { games: g });
+    played += g; minGames = Math.min(minGames, g);
+    return { key: o.key, name: o.name, kind: o.kind, games: g, win: r.win, se: r.se, onPlay: r.onPlay, onDraw: r.onDraw, avgTurns: r.avgTurns, coverage: coverage(o.deck) };
   });
-  return { games, coverage: coverage(me), rows };
+  return { games, minGames, engine: ENGINE, coverage: coverage(me), rows };
 }
 
 /** Picked swaps against one opponent, on the same games as the current list. */
