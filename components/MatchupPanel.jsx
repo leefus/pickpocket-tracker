@@ -76,7 +76,7 @@ function PlanTester({ deck, rows }) {
 
 /**
  * Simulated matchups: this deck against the meta decks and the other tracker decks, both sides played
- * by the same rule-based player (lib/duel.mjs). `logged` maps an opponent name to its logged record.
+ * by the same rule-based player (lib/rules, via lib/sim.mjs). `logged` maps an opponent name to its logged record.
  */
 export default function MatchupPanel({ deck, logged = {} }) {
   const [res, setRes] = useState(null);
@@ -89,14 +89,14 @@ export default function MatchupPanel({ deck, logged = {} }) {
     <section id="matchups">
       <h2>Simulated matchups</h2>
       <p className="sub small">
-        Both decks play 300 games against each other, taking turns on the play. The sim blocks, trades, uses removal and fires death
-        triggers, which the goldfish can&apos;t do. Attacks are chosen by <b>minimax</b>: each possible attack is scored against the
-        defender&apos;s best block, and the attack with the best worst case wins. Everything else follows simple rules, and everything
-        happens at sorcery speed.
+        Both decks play 300 games against each other, taking turns on the play. The games run on a <b>rules engine</b> built from the
+        Comprehensive Rules: turn steps, priority and the stack, so spells can be cast in response, countered, fogged or answered at
+        instant speed. Attacks are chosen by <b>minimax</b>: each possible attack is scored against the defender&apos;s best block, and
+        the attack with the best worst case wins. Other decisions follow simple rules.
       </p>
       <p className="sub small">
-        Read it as which matchups are better or worse, not as real win rates. It plays bigger creatures and plain removal well, and it
-        underrates counterspells, instant-speed tricks and card-advantage engines. Each row shows how much of that deck&apos;s card text the
+        Read it as which matchups are better or worse, not as real win rates. The players are simple: they don&apos;t bluff, plan
+        several turns ahead or hold mana as carefully as people do, so control decks and combo plans still come out rougher than in real play. Each row shows how much of that deck&apos;s card text the
         sim understands. The lower that number, the less weight the row deserves.
       </p>
       <div className="claude-line">
